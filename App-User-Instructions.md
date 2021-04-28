@@ -12,4 +12,24 @@ This app supports maximum 4 buttons. Each button can be defined with its own MQT
 
 <img src="images/app/app-button-settings.png" width="50%" alt="The button settings"/>
 
-When you click the button
+In the button setting mode, you can choose the button you want to edit.
+
+## Editing A Button
+
+<img src="images/app/app-button-editing.png" width="50%" alt="The button Editing"/>
+
+### Title
+
+The title to use displayed in the main screen for this button.
+
+### MQTT Topic
+
+Topic to send the message to when this button is triggered.
+
+### Message
+
+The message to be sent to the MQTT broker. **%T** is a meta keyword. When the message is about to be sent out, '%T' will be replaced with the encrypted OTP message. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]].
+
+### Trashcan Icon
+
+You can reset the settings of this button by clicking the trashcan icon.
