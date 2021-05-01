@@ -124,6 +124,8 @@ nQBFaj02zm/C/39vluXC4bIbtO6TEFGo8lktXRVItwg+L53ezMmZKDsyhTdNelNc
 
 <img src="images/app/app-system-settings-2.png" width="40%" alt="certificate and private key"/>
 
+You can have different X.509 certificate-key pairs for each client, so you can activate them or deactivate them separately. However, all the certificates require the same policy attachment to have the permissions.
+
 ### ROOT CA
 
 The ROOT CA certificate is used to certify that your client is talking to the trusted broker, so you will not be hijacked by a fake service. Since the sample is talking to AWS IoT, we will use the AWS Root CA1. Here is the information:
@@ -181,4 +183,4 @@ You can enable the touch ID or Face ID features. Once it is enabled, you need to
 
 #### Hide Unused Buttons
 
-You may not use all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
+You may not have used all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
