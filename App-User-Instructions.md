@@ -38,13 +38,15 @@ The topic requires the permission from the policy attached to the certificate us
 The message to be sent to the MQTT broker. The message can be anything. The sample message is for the ESP32 client. JSON is an easier choice for the control message.
 
 ```JSON
-{"otp-auth":"%T",
- "command":1,
- "sender":"samson"}
+{
+    "otp-auth":"%T",
+    "command":1,
+    "sender":"samson"
+}
 ```
 
 **%T** is a meta keyword. When the message is about to be sent out, '%T' will be replaced with the encrypted OTP message. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]].
-"command" is different for each button. "sender" will be used by the AWS IoT rule engine for a log, so you can find who did what from the log.
+"command" is different for each button. In this example, 1 is open, 2 is stop, 3 is close, 4 is auto. "sender" will be used by the AWS IoT rule engine for a log, so you can find who did what from the log.
 
 ### Trashcan Icon
 
@@ -52,4 +54,16 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 ## System Settings
 
+System setting is the place to configure the MQTT broker information and some app features. Currently, this app supports single MQTT broker only. If you are interested in making it support multiple brokers, please contact us.
+
 <img src="images/app/app-system-settings-1.png" width="40%" alt="The system settings"/>
+
+The MQTT Endpoint is from the setting of your AWS IoT account. (If you are using non-AWS, this is the address of your broker.)
+
+<img src="images/aws/endpoint.png" width="40%" alt="The system settings"/>
+
+For the AWS IoT, it something like
+
+```text
+axxxxxxxxxxxxx-ats.iot.us-xxxx-x.amazonaws.com
+```
