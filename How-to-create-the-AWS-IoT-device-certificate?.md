@@ -8,7 +8,11 @@ A lot of other cloud service providers have the similar MQTT service component. 
 
 # Create AWS IoT policy
 
-After you log in the AWS cloud, go to AWS IoT. Go to Policies -> Create a policy.
+After you log in the AWS cloud, go to AWS IoT. 
+
+<img src="images/aws/iotcore.png" width="90%" alt="AWS IoT"/>
+
+Go to Policies -> Create a policy.
 
 <img src="images/aws/policy-1.png" width="90%" alt="create a policy"/>
 
@@ -24,3 +28,9 @@ Let's give the policy a name, mycontrol. This policy needs to grant 4 different 
 | iot:Receive   | Determine the topic that the client can receive the messages from. Replace replaceWithATopic with topic/mycontrol/*|
 
 <img src="images/aws/policy-2.png" width="90%" alt="policy actions"/>
+
+Now you have a policy named **mycontrol**
+
+<img src="images/aws/policy-3.png" width="90%" alt="policy created"/>
+
+
