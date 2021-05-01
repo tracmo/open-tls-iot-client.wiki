@@ -158,9 +158,9 @@ rqXRfboQnoZsG4q5WTP468SQvvG5
 
 ### Timestamp Key
 
-If you are using %T meta work in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
-
 <img src="images/app/app-system-settings-3.png" width="40%" alt="AES key of the timestamp"/>
+
+If you are using %T meta word in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
 
 The AES key is the 256-bit long AES256 key in hex format. It looks like this:
 (Definitely don't use mine.)
