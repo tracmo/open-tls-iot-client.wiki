@@ -60,7 +60,7 @@ System setting is the place to configure the MQTT broker information and some ap
 
 The MQTT Endpoint is from the setting of your AWS IoT account. (If you are using non-AWS, this is the address of your broker.) The TCP port number is 8883. The current app cannot use another port number, so please set your broker on 8883 only.
 
-<img src="images/aws/endpoint.png" width="70%" alt="The system settings"/>
+<img src="images/aws/endpoint.png" width="90%" alt="The system settings"/>
 
 For the AWS IoT, it something like
 
