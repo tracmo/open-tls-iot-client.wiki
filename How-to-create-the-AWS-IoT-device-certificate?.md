@@ -22,3 +22,5 @@ Let's give the policy a name, mycontrol. This policy needs to grant 4 different 
 | iot:Subscribe | Determine the topic that this client is allowed to subscribe. Since we already know the topic is mycontrol, replace replace replaceWithATopicFilter with topicfilter/mycontrol/*|
 | iot:Publish   | Determine the topic that the client is allowed to publish messages to. Replace replaceWithATopic with topic/mycontrol/*|
 | iot:Receive   | Determine the topic that the client can receive the messages from. Replace replaceWithATopic with topic/mycontrol/*|
+
+<img src="images/aws/policy-2.png" width="90%" alt="policy actions"/>
