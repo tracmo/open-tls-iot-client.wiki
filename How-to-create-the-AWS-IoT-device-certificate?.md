@@ -33,4 +33,25 @@ Now you have a policy named **mycontrol**
 
 <img src="images/aws/policy-3.png" width="90%" alt="policy created"/>
 
+## Create certificate-key pair
+
+Go to Certificates -> Create a certificate.
+
+<img src="images/aws/certificate-1.png" width="90%" alt="create a certificate"/>
+
+Let's use the simple step by letting AWS IoT create the certificate for us.
+
+<img src="images/aws/certificate-2.png" width="90%" alt="create a certificate"/>
+
+Make sure the certificate, the private key, and the public key are all downloaded. Once you leave this page, there is no way you can download them again. The public key is not actually used for this application.
+
+<img src="images/aws/certificate-3.png" width="90%" alt="create a certificate"/>
+
+## Attach a policy
+
+Click **Attach a policy**. You can see the policy, mycontrol, we just created is listed there. Check the policy, mycontrol, then click Done.
+
+<img src="images/aws/certificate-4.png" width="90%" alt="create a certificate"/>
+
+Now the X.509 certificate-key pair is ready to go.
 
