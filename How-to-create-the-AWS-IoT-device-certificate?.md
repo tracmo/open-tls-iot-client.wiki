@@ -47,13 +47,13 @@ Make sure the certificate, the private key, and the public key are all downloade
 
 <img src="images/aws/certificate-3.png" width="90%" alt="certificate download"/>
 
-## Attach a policy
+### Attach a policy
 
 Click **Attach a policy**. You can see the policy, mycontrol, we just created is listed there. Check the policy, mycontrol, then click Done.
 
 <img src="images/aws/certificate-4.png" width="90%" alt="certificate policy"/>
 
-## Activate the certificate
+### Activate the certificate
 
 You need to activate the certificate before you can use it.
 
@@ -62,3 +62,13 @@ You need to activate the certificate before you can use it.
 Congratulations, your X.509 certificate-key pair is ready to go.
 
 <img src="images/aws/certificate-6.png" width="90%" alt="certificate activated"/>
+
+## Build with the ESP32 client
+
+The downloaded X.509 certificate-pair shall be placed in the esp32/main/certs. Rename the certificate to my-tls-certificate.pem.crt and the private key to my-tls-private.pem.key. Build the ESP32 client with it.
+
+<img src="images/aws/esp32-cert.png" width="60%" alt="ESP32 certificate"/>
+
+## X.509 certificate-key pair for the app
+
+The same downloaded X.509 certificate-pair is also used in the app. Paste the content of the certificate to the system settings -> Certificate and the private key to the system settings -> Private Key. You are good to go.
