@@ -64,7 +64,7 @@ The MQTT Endpoint is from the setting of your AWS IoT account. (If you are using
 
 <img src="images/aws/endpoint.png" width="90%" alt="The system settings"/>
 
-For the AWS IoT, it something like
+For AWS IoT, it something like
 
 ```text
 axxxxxxxxxxxxx-ats.iot.xx-xxxx-x.amazonaws.com
@@ -84,11 +84,11 @@ Client-c65b5995-cac7-4f73-846e-ccf40c357729
 
 ### Certificate
 
-This is the X.509 certificate downloaded from the AWS IoT. There is a security policy attached to this certificate. The policy shall grant the permissions to the client ID and the topics of the messages you are going to use.
+This is the X.509 certificate downloaded from AWS IoT. There is a security policy attached to this certificate. The policy shall grant the permissions to the client ID and the topics of the messages you are going to use.
 
 Please refer to [[How to create the AWS IoT device certificate?]] for more information.
 
-The certificate should look like this:
+The certificate looks like this:
 (Do not use my sample, you need to prepare your own certificate.)
 
 ```text
@@ -103,3 +103,82 @@ tm+9GVYCs+FSbYlAHW24wgcnPXe3H05tL93rm7vjVaZfCJlhNbDkgrl6ZuSOtcl9
 -----END CERTIFICATE-----
 ```
 
+### Private Key
+
+The private key comes with the certificate you created. It is also downloaded from AWS IoT.
+
+The private key looks like this:
+(Again, do not use mine!)
+
+```text
+-----BEGIN RSA PRIVATE KEY-----
+MIIEogIBAAKCAQEAp7W+S4i/MFLqn6phLPD1OHDC5t4VB1BTqXspEJ4Lq2uPB5zA
+
+...partially deleted so you don't use mine....
+
+DYCjAoGAHZ2UDk3DLBmjjPdJJpv9aDqZxfIpyi15f4XQdj7/VfJjaaNtPgf8rdm5
+nQBFaj02zm/C/39vluXC4bIbtO6TEFGo8lktXRVItwg+L53ezMmZKDsyhTdNelNc
+/QmClNpjxg2rbrf99rskL+k4PURQofAoqMN2o7Fs9Xcb8ed8VcA=
+-----END RSA PRIVATE KEY-----
+```
+
+<img src="images/app/app-system-settings-2.png" width="40%" alt="certificate and private key"/>
+
+### ROOT CA
+
+The ROOT CA certificate is used to certify that your client is talking to the trusted broker, so you will not be hijacked by a fake service. Since the sample is talking to AWS IoT, we will use the AWS Root CA1. Here is the information:
+
+[AWS Server Authentication](https://docs.aws.amazon.com/iot/latest/developerguide/server-authentication.html)
+
+This is AWS Root CA1:
+(Ok, this one you can use mine, which is a public information from AWS.)
+
+```text
+-----BEGIN CERTIFICATE-----
+MIIDQTCCAimgAwIBAgITBmyfz5m/jAo54vB4ikPmljZbyjANBgkqhkiG9w0BAQsF
+ADA5MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRkwFwYDVQQDExBBbWF6
+b24gUm9vdCBDQSAxMB4XDTE1MDUyNjAwMDAwMFoXDTM4MDExNzAwMDAwMFowOTEL
+MAkGA1UEBhMCVVMxDzANBgNVBAoTBkFtYXpvbjEZMBcGA1UEAxMQQW1hem9uIFJv
+b3QgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALJ4gHHKeNXj
+ca9HgFB0fW7Y14h29Jlo91ghYPl0hAEvrAIthtOgQ3pOsqTQNroBvo3bSMgHFzZM
+9O6II8c+6zf1tRn4SWiw3te5djgdYZ6k/oI2peVKVuRF4fn9tBb6dNqcmzU5L/qw
+IFAGbHrQgLKm+a/sRxmPUDgH3KKHOVj4utWp+UhnMJbulHheb4mjUcAwhmahRWa6
+VOujw5H5SNz/0egwLX0tdHA114gk957EWW67c4cX8jJGKLhD+rcdqsq08p8kDi1L
+93FcXmn/6pUCyziKrlA4b9v7LWIbxcceVOF34GfID5yHI9Y/QCB/IIDEgEw+OyQm
+jgSubJrIqg0CAwEAAaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMC
+AYYwHQYDVR0OBBYEFIQYzIU07LwMlJQuCFmcx7IQTgoIMA0GCSqGSIb3DQEBCwUA
+A4IBAQCY8jdaQZChGsV2USggNiMOruYou6r4lK5IpDB/G/wkjUu0yKGX9rbxenDI
+U5PMCCjjmCXPI6T53iHTfIUJrU6adTrCC2qJeHZERxhlbI1Bjjt/msv0tadQ1wUs
+N+gDS63pYaACbvXy8MWy7Vu33PqUXHeeE6V/Uq2V8viTO96LXFvKWlJbYK8U90vv
+o/ufQJVtMVT8QtPHRh8jrdkPSHCa2XV4cdFyQzR1bldZwgJcJmApzyMZFo6IQ6XU
+5MsI+yMRQ+hDKXJioaldXgjUkK642M4UwtBV8ob2xJNDd2ZhwLnoQdeXeGADbkpy
+rqXRfboQnoZsG4q5WTP468SQvvG5
+-----END CERTIFICATE-----
+```
+
+### Timestamp Key
+
+If you are using %T meta work in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
+
+<img src="images/app/app-system-settings-3.png" width="40%" alt="AES key of the timestamp"/>
+
+The AES key is the 256-bit long AES256 key in hex format. It looks like this:
+(Definitely don't use mine.)
+
+```text
+23557A788EDFA8AA88328CC7D87DDB11
+```
+
+### APP Features
+
+<img src="images/app/app-system-settings-feature.png" width="40%" alt="The app features"/>
+
+#### Touch ID/Face ID
+
+You can enable the touch ID or Face ID features. Once it is enabled, you need to pass the Touch ID/Face ID authentication before you can reach the main screen of the app. Please be aware, unlike the other app, there is no backup method to bypass Touch ID/Face ID if it is enabled and you are unable to pass the authentication.
+
+<img src="images/app/app-faceid.png" width="40%" alt="faceid"/>
+
+#### Hide Unused Buttons
+
+You may not use all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
