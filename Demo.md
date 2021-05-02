@@ -10,4 +10,4 @@
 
 ### The bread board test
 
-<img src="images/demos/breakboard.png" width="50%" alt="the bread board"/>
+<img src="images/demos/breadboard.png" width="50%" alt="the bread board"/>
