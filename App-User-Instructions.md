@@ -164,7 +164,7 @@ rqXRfboQnoZsG4q5WTP468SQvvG5
 
 If you are using %T meta word in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
 
-The AES key is the 256-bit long AES256 key in hex format. It looks like this:
+The AES key is the 128-bit long AES-128 key in hex format (32 hexadecimal characters). It looks like this:
 (Definitely don't use mine.)
 
 ```text
