@@ -11,3 +11,8 @@
 ### The bread board test
 
 <img src="images/demos/breadboard.png" width="50%" alt="the bread board"/>
+
+### The bread board demo video
+
+<img src="https://youtu.be/5AhFuEQwhj0" width="100%" alt="the bread board video"/>
+
