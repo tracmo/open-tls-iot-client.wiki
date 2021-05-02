@@ -13,5 +13,5 @@
 [![the bread board test](images/demos/breadboard.png)](https://youtu.be/5AhFuEQwhj0)
 
 <div align="center">
-  <a href="https://youtu.be/5AhFuEQwhj0"><img src="images/demos/breadboard.png" alt="the bread board test" target="_blank"></a>
+  <a href="https://youtu.be/5AhFuEQwhj0" target="_blank"><img src="images/demos/breadboard.png" alt="the bread board test"></a>
 </div>
