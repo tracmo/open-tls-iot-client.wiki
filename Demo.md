@@ -8,11 +8,6 @@
 
 <img src="images/demos/assembly_test.png" width="50%" alt="assembly test"/>
 
-### The bread board test
-
-<img src="images/demos/breadboard.png" width="50%" alt="the bread board"/>
-
 ### The bread board demo video
 
-<img src="https://youtu.be/5AhFuEQwhj0" width="100%" alt="the bread board video"/>
-
+[![the bread board test](images/demos/breadboard.png)](https://youtu.be/5AhFuEQwhj0)
