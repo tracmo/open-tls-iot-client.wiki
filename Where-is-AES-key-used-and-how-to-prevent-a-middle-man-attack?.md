@@ -95,7 +95,7 @@ You can use this online AES tool to verify your encryption/decryption.
 
 [http://aes.online-domain-tools.com/](http://aes.online-domain-tools.com/)
 
-<img src="images/figures/aesonline.png" width="90%" alt="aes"/>
+<img src="images/figures/aesonline.png" width="80%" alt="aes"/>
 
 ## Verify the timestamp
 
@@ -105,4 +105,4 @@ The timestamp verification is straight-forward.
 2. Check the checksum.
 3. Check the decrypted time. Accept only when the time difference is less than the criteria.
 
-<img src="images/figures/verification.png" width="90%" alt="aes"/>
+<img src="images/figures/verification.png" width="40%" alt="aes"/>
