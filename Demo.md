@@ -10,8 +10,4 @@
 
 ### The bread board demo video
 
-[![the bread board test](images/demos/breadboard.png)](https://youtu.be/5AhFuEQwhj0)
-
-<div align="center">
-  <a href="https://youtu.be/5AhFuEQwhj0"><img src="images/demos/breadboard.png" alt="the bread board test"></a>
-</div>
+[![the bread board test](images/demos/breadboard.png)](https://youtu.be/5AhFuEQwhj0){:target="_blank"}
