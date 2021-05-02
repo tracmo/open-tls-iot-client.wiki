@@ -10,13 +10,16 @@ This is the app screen.
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app/app-main-screen-original.png" width="40%" alt="The app main screen"/>
 
+
 The remote control box built with an ESP32-PICO-MINI-02 kit.
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/demos/final_box.png" width="60%" alt="The remote control box"/>
 
+
 This is the video to demonstrate how it works.
 
 [![final testing](https://img.youtube.com/vi/s7u8p_ucmuI/0.jpg)](https://youtu.be/s7u8p_ucmuI "final testing")
+
 
 For more information about this project, please check [the project page](https://github.com/tracmo/open-tls-iot-client).
 
@@ -202,3 +205,7 @@ You can enable the touch ID or Face ID features. Once it is enabled, you need to
 #### Hide Unused Buttons
 
 You may not have used all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
+
+## More information
+
+For more information, please check [the wiki page of this project](https://github.com/tracmo/open-tls-iot-client/wiki).
