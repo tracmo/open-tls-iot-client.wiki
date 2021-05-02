@@ -2,6 +2,24 @@
 
 This app can use X.509 certificate to communicate with the MQTT broker. Face ID/Touch ID is supported to provide a better on-device security. If you have all the required information for this app to communicate with the MQTT broker, it should be quite straight forward to use.
 
+### More information about this app the project
+
+When I tried to build a smartphone-based garage door control. I could not find a good alternative that can meet all I need, especially the security features. Most apps that support makers are Restful-based control. It is easy to use but lack of security. All I want is an end-to-end secured and easy-to-use app, so I decided to initiate a new one.
+
+This is the app screen.
+
+<img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app/app-main-screen-original.png" width="40%" alt="The app main screen"/>
+
+The remote control box built with an ESP32-PICO-MINI-02 kit.
+
+<img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/demos/final_box.png" width="60%" alt="The remote control box"/>
+
+This is the video to demonstrate how it works.
+
+[![final testing](https://img.youtube.com/vi/s7u8p_ucmuI/0.jpg)](https://youtu.be/s7u8p_ucmuI "final testing")
+
+For more information about this project, please check [the project page](https://github.com/tracmo/open-tls-iot-client).
+
 ## The Main Screen
 
 <img src="images/app/app-main-screen.png" width="40%" alt="The main screen"/>
