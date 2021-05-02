@@ -38,7 +38,7 @@ We will need to build the Lambda function to be used in AWS Lambda, a serverless
 
 [The Go Language](https://golang.org/)
 
-It is a simple Go code. [Webhook Code](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook)
+It is a simple Go code. [The Webhook Code](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook)
 
 Modify the code with your IFTTT API key and the event name when you created the applets.
 
