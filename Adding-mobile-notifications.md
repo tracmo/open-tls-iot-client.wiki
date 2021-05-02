@@ -8,7 +8,7 @@ You can also generate logs of all the triggered events.
 
 <img src="images/webhook/filelog.png" width="80%" alt="mobile notification"/>
 
-# IFTTT
+## IFTTT
 
 We are using the IFTTT service to accomplish this task. You need an account in IFTTT.
 
@@ -23,3 +23,33 @@ Activate the service, then go to its Documentation.
 You will see your IFTTT webhook API key.
 
 <img src="images/webhook/ifttt-api.png" width="80%" alt="IFTTT API Key"/>
+
+### Create IFTTT Applets
+
+Once the webhook service is activated, you can create the IF-This-Then-That applets. You can create IF-Webhook-Then-Send_a_notification_from_IFTTT_app. You also need to install the IFTTT mobile app on your phone so you can receive the notification.
+
+<img src="images/webhook/ifttt-applet.png" width="80%" alt="IFTTT Applet"/>
+
+You can also create the IF-Webhook-Then-Dropbox_append_to_a_text_file to generate the event logs sent through Dropbox.
+
+## Webhook Lambda Function
+
+We will need to build the Lambda function to be used in AWS Lambda, a serverless cloud. The source of this project was developed by Golang, so you will need the Golang SDK.
+
+[The Go Language](https://golang.org/)
+
+It is a simple Go code. [Webhook Code](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook)
+
+Modify the code with your IFTTT API key and the event name when you created the applets.
+
+Build the code with the target platform linux.
+
+```text
+GOOS=linux go build
+```
+
+Zip the built binary file.
+
+
+
+
