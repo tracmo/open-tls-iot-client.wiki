@@ -50,6 +50,25 @@ GOOS=linux go build
 
 Zip the built binary file.
 
+## Create IAM for the Lambda function
 
+Let's go back to AWS console. We need to create a new IAM role for the Lambda function to run.
 
+<img src="images/webhook/iam-console.png" width="80%" alt="IAM Console"/>
+
+Create a new role.
+
+<img src="images/webhook/iam-create-role1.png" width="80%" alt="IAM Role"/>
+
+Select 'AWS service' as the type of the trusted entity. Choose 'Lambda' for the use case.
+
+<img src="images/webhook/iam-create-role2.png" width="80%" alt="IAM Role"/>
+
+Let's make it simple to choose 'AWSLambda_FullAccess' as the permission policy. If you are familiar with the AWS IAM, you can narrow down the permission selections on this role.
+
+<img src="images/webhook/iam-create-role3.png" width="80%" alt="IAM Role"/>
+
+Let's call this role 'IFTTT', and create it.
+
+<img src="images/webhook/iam-create-role4.png" width="80%" alt="IAM Role"/>
 
