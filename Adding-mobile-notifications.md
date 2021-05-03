@@ -72,3 +72,30 @@ Let's call this role 'IFTTT', and create it.
 
 <img src="images/webhook/iam-create-role4.png" width="80%" alt="IAM Role"/>
 
+## Create Lambda function
+
+Let's go to Lambda Management Console.
+
+<img src="images/webhook/lambda-console.png" width="80%" alt="Lambda Console"/>
+
+Create a new Lambda function.
+
+<img src="images/webhook/lambda-create-1.png" width="80%" alt="Lambda Function"/>
+
+Let's call the function name 'iftttWebhook'. The runtime language is Go 1.x. Choose the permission from the existing role. Select the role 'IFTTT' we just created previously. Click 'Create function'.
+
+<img src="images/webhook/lambda-create-2.png" width="80%" alt="Lambda Function"/>
+
+We need to edit the runtime settings.
+
+<img src="images/webhook/lambda-create-3.png" width="80%" alt="Lambda Function"/>
+
+Change the Handler to 'ifttt_webhook'. This handler name has to be the same as the executable binary built from the Go program.
+
+<img src="images/webhook/lambda-create-4.png" width="80%" alt="Lambda Function"/>
+
+Upload the zipped built binary from the ifttt_webhook Go program.
+
+<img src="images/webhook/lambda-create-5.png" width="80%" alt="Lambda Function"/>
+
+<img src="images/webhook/lambda-create-6.png" width="80%" alt="Lambda Function"/>
