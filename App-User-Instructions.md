@@ -20,11 +20,15 @@ This is the video to demonstrate how it works.
 
 For more information about this project, please check [the project page](https://github.com/tracmo/open-tls-iot-client).
 
+***
+
 ## The Main Screen
 
 <img src="images/app/app-main-screen.png" width="40%" alt="The main screen"/>
 
 This app supports maximum 4 buttons. Each button can be defined with its own MQTT message and the topic for the message to be sent to. The main screen is the first screen to open when the app is opened. If Face ID/Touch ID is enabled, the main screen will be opened after the Face ID/Touch ID authentication is passed. With the 4 buttons, you can send 4 different MQTT messages to the same broker. To configure the buttons and their message/topic, go to button editing. To setup the broker, go to the system settings.
+
+***
 
 ## Setting Buttons
 
@@ -69,6 +73,8 @@ The message to be sent to the MQTT broker. The message can be anything. The samp
 ### Trashcan Icon
 
 You can reset the settings of this button by clicking the trashcan icon.
+
+***
 
 ## System Settings
 
@@ -189,6 +195,8 @@ The AES key is the 128-bit long AES-128 key in hex format (32 hexadecimal charac
 23557A788EDFA8AA88328CC7D87DDB11
 ```
 
+***
+
 ### APP Features
 
 <img src="images/app/app-system-settings-feature.png" width="40%" alt="The app features"/>
@@ -202,6 +210,14 @@ You can enable the touch ID or Face ID features. Once it is enabled, you need to
 #### Hide Unused Buttons
 
 You may not have used all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
+
+***
+
+### What if Face ID/Touch ID not working?
+
+The current implementation does not have the app-side PIN to be the alternative unlocking method. Phone master PIN easily gets peeked since it is frequently used. To make a better security with this app, once Face ID/Touch ID fails, there is no alternative way to unlock it.
+
+***
 
 ## More information
 
