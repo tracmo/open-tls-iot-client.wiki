@@ -213,7 +213,7 @@ You may not have used all 4 buttons on the main screen. If you enable this featu
 
 ***
 
-### What if Face ID/Touch ID not working?
+### What if Face ID/Touch ID authentication fails?
 
 The current implementation does not have the app-side PIN to be the alternative unlocking method. Phone master PIN easily gets peeked since it is frequently used. To make a better security with this app, once Face ID/Touch ID fails, there is no alternative way to unlock it.
 
