@@ -4,32 +4,36 @@
 
 # open-tls-iot-client
 
-### 計畫簡介
+### 關於本計畫
 
-This open source project is co-sponsored by Tracmo, Inc. The goal is to build an end-to-end **highly** secured MQTTs communication to control an end IoT device. The target is to build a tool supporting the following features:
-* Use only X.509 to authenticate and secure the communication
-* Support Root CA authentication
-* Support Face ID or Touch ID
-* Prevent Middle-Man Attack
-* No need to set a NAT port forward for the end IoT device
+Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 通信來控制終端物聯網裝置。 目標是建立一個手機 app 可以支援下列功能：
+
+* 僅能透過 X.509 憑證金鑰組來驗證與通信加密 (不支援傳統非加密 MQTT)
+* 可對 MQTT Broker 進行 Root CA 驗證
+* 支援 Face ID / Touch ID
+* 可防止中間人攻擊
+* IoT 裝置無需透過 NAT Port Forward 來控制
 
 ![Conceptual Architecture](https://github.com/tracmo/open-tls-iot-client/blob/main/images/figures/Secured-MQTT-Page-1.png?raw=true)
 
-### How is this project organized?
+本開源計畫由串雲科技官方支持。
+
+### 本計畫包含下列主要子計畫
 
 | Folder     | Description                                                  |
 |------------|--------------------------------------------------------------|
-| [esp32](https://github.com/tracmo/open-tls-iot-client/tree/main/esp32)      | Source and the binary build of ESP32 based target IoT Device |
-| [images](https://github.com/tracmo/open-tls-iot-client/tree/main/images)     | Icon and image files                                         |
-| [ios](https://github.com/tracmo/open-tls-iot-client/tree/main/ios)        | Source code of the iOS app                                   |
-| [test_tools](https://github.com/tracmo/open-tls-iot-client/tree/main/test_tools) | Test tools to simulate the target IoT Device                 |
-| [ifttt_webhook](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook) | Lambda Function for AWS IoT Rule Engine                 |
+| [esp32](https://github.com/tracmo/open-tls-iot-client/tree/main/esp32)    | 以 ESP32 做為範例，可被控制的 IoT 裝置原始程式碼                  |
+| [ios](https://github.com/tracmo/open-tls-iot-client/tree/main/ios)        | iOS app TLS IoT Tool 原始程式碼                               |
+| [test_tools](https://github.com/tracmo/open-tls-iot-client/tree/main/test_tools) | 可模擬 IoT 裝置的測試工具原始程式碼                       |
+| [ifttt_webhook](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook) | 可整合 IFTTT 用於 AWS IoT 的 Lambda 函數原始程式碼 |
 
 ### More Information
 
-Each folder has its own README document. Please open the folder to see the document. For the overall technical instructions, please go to the project Wiki page.
+各子計畫皆有各自的 README, 請參考各自的頁面。版權與計畫貢獻者名單請參考計畫主頁。
 
-[Open TLS IoT Wiki](https://github.com/tracmo/open-tls-iot-client/wiki)
+[The project page (in English)](https://github.com/tracmo/open-tls-iot-client)
+
+[Back to Open TLS IoT Wiki (in English)](https://github.com/tracmo/open-tls-iot-client/wiki)
 
 ### Example
 
@@ -49,76 +53,14 @@ This is the video to demonstrate how it works.
 
 For more information, please check [the full demo videos](https://github.com/tracmo/open-tls-iot-client/wiki/Demo).
 
-### Contributors
+#### 使用說明與技術資料
 
-| Contributor | Contact                  | Roles                                      |
-|-------------|--------------------------|--------------------------------------------|
-| Samson Chen | samson AT mytracmo.com   | Project Coordinator, ESP32, Documentations |
-| Eric Jan    | janeric11yt AT gmail.com | iOS Core App                               |
-| Jie Chien   | jie AT mytracmo.com      | App Icon and Style Design                  |
-| Shaofu Cu   | shaojeng AT gmail.com    | iOS App and Release                        |
-| Enos Wu     | p510132006 AT gmail.com  | ESP32 Development                          |
+- [[App User Instructions]]
+- [[How to create the AWS IoT device certificate?]]
+- [[Where is AES key used and how to prevent a middle-man attack?]]
+- [[Adding mobile notifications]]
+- [[Demo]]
 
-We welcome your participations. If you are interested in joining this project, please email us via
-opensource AT mytracmo.com
+***
 
-### The App
-
-Open TLS MQTT Client in iOS
-<p align="left">
-	<a href="https://apps.apple.com/tw/developer/tracmo-inc/id1305007437" target="_blank">
-	<img src="images/appstore-badge-2x.png" width="25%" alt="Open TLS iOS App"/>
-	</a>
-</p> 
-
-Android app is not there yet. If you are interested to be the contributor, please contact us.
-
-### LICENSE
-
-MIT License
-
-Copyright (c) 2020 Tracmo, Inc.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-### Acknowledgements
-
-This project makes use of the following third party libraries:
-
-##### [MQTT Client Framework](https://github.com/novastone-media/MQTT-Client-Framework)
-
-License
-https://github.com/novastone-media/MQTT-Client-Framework/blob/master/LICENSE
-
-##### [Open SSL for iOS](https://github.com/x2on/OpenSSL-for-iPhone)
-
-License
-https://github.com/x2on/OpenSSL-for-iPhone/blob/master/LICENSE
-
-##### [Keychain Swift](https://github.com/evgenyneu/keychain-swift)
-
-License
-https://github.com/evgenyneu/keychain-swift/blob/master/LICENSE
-
-##### [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift)
-
-License
-https://github.com/krzyzanowskim/CryptoSwift/blob/master/LICENSE
-
-This product includes software developed by the "Marcin Krzyzanowski" (http://krzyzanowskim.com/).
+#### [[隱私政策|Privacy Policy]]
