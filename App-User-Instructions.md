@@ -152,7 +152,7 @@ You can have different X.509 certificate-key pairs for each client, so you can a
 
 ### ROOT CA
 
-The ROOT CA certificate is used to certify that your client is talking to the trusted broker, so you will not be hijacked by a fake service. Since the sample is talking to AWS IoT, we will use the AWS Root CA1. Here is the information:
+The ROOT CA certificate is used to certify that your client is talking to the trusted broker, so you will not be hijacked by a fake service. You can leave it blank if you don't want to do a Root CA authentication against the broker you are talking to. Since our example is talking to AWS IoT, we will use the AWS Root CA1. Here is the information:
 
 [AWS Server Authentication](https://docs.aws.amazon.com/iot/latest/developerguide/server-authentication.html)
 

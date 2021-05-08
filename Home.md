@@ -17,6 +17,12 @@ Welcome to the open-tls-iot-client wiki!
 | [test_tools](https://github.com/tracmo/open-tls-iot-client/tree/main/test_tools) | Test tools to simulate the target IoT Device                 |
 | [ifttt_webhook](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook) | Lambda Function for AWS IoT Rule Engine                 |
 
+[Back to the project page](https://github.com/tracmo/open-tls-iot-client)
+
 ***
 
 #### [[Privacy Policy]]
+
+***
+
+#### [中文資訊 (Information in Chinese)](https://github.com/tracmo/open-tls-iot-client/wiki/Home_zh)
