@@ -16,7 +16,7 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 
 ![Conceptual Architecture](https://github.com/tracmo/open-tls-iot-client/blob/main/images/figures/Secured-MQTT-Page-1.png?raw=true)
 
-本開源計畫由串雲科技官方支持。
+本開源計畫由[串雲科技](https://mytracmo.com/)官方支持。
 
 ### 本計畫包含下列主要子計畫
 
