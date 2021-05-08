@@ -19,6 +19,4 @@ Welcome to the open-tls-iot-client wiki!
 
 ***
 
-### Provacy Policy
-
-[[Privacy Policy]]
+#### [[Privacy Policy]]
