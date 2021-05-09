@@ -27,7 +27,7 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 | [test_tools](https://github.com/tracmo/open-tls-iot-client/tree/main/test_tools) | 可模擬 IoT 裝置的測試工具原始程式碼                       |
 | [ifttt_webhook](https://github.com/tracmo/open-tls-iot-client/tree/main/ifttt_webhook) | 可整合 IFTTT 用於 AWS IoT 的 Lambda 函數原始程式碼 |
 
-### More Information
+### 其它相關資訊
 
 各子計畫皆有各自的 README, 請參考各自的頁面。版權與計畫貢獻者名單請參考計畫主頁。
 
@@ -35,7 +35,7 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 
 [Back to Open TLS IoT Wiki (in English)](https://github.com/tracmo/open-tls-iot-client/wiki)
 
-### Example
+### 使用範例與源起
 
 When I tried to build a smartphone-based garage door control. I could not find a good alternative that can meet all I need, especially the security features. Most apps that support makers are Restful-based control. It is easy to use but lack of security. All I want is an end-to-end secured and easy-to-use app, so I decided to initiate a new one.
 
