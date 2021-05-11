@@ -1,4 +1,4 @@
-# TLS IoT Tool App User Instructions
+# TLS IoT Tool App 使用手冊
 
 This app can use X.509 certificate to communicate with the MQTT broker. Face ID/Touch ID is supported to provide a better on-device security. If you have all the required information for this app to communicate with the MQTT broker, it should be quite straight forward to use.
 
