@@ -37,29 +37,29 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 
 ### 使用範例與源起
 
-When I tried to build a smartphone-based garage door control. I could not find a good alternative that can meet all I need, especially the security features. Most apps that support makers are Restful-based control. It is easy to use but lack of security. All I want is an end-to-end secured and easy-to-use app, so I decided to initiate a new one.
+最原本的計畫，只是想要改裝一個可以透過手機來控制的裝置，裝置本身並不困難，然而，找遍了所有的 app，找不到一個夠安全的通訊方法可以控置那個裝置。大部份的通用型的 app，控制的方法不外乎是 Restful 或者是一般的 MQTT，但是那兩種方法都非常的不安全，如果是 Restful，還需要把路由器開啟 NAT Port Forward，那更是不安全中的不安全。最終，為了達成我心中理想的通訊方法，創造一個簡單易用且使用高等級安全通訊方法的 app，乾脆重啟整個計畫，重新開發一整套系統。既然重新開發，不如把整套系統開源出來供獻給社群，不論是要拿來自用，或者開發另一個商品，甚至只是學習或教學用，都沒有關係。也希望未來有更多的社群朋友可以將這個開源方案發揚光大。
 
-This is the app screen.
+這是 app 的主畫面：
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app/app-main-screen-original.png" width="40%" alt="The app main screen"/>
 
-The remote control box built with an ESP32-PICO-MINI-02 kit.
+是是用 ESP32-PICO-MINI-02 打造出來的控制裝置：
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/demos/final_box.png" width="60%" alt="The remote control box"/>
 
-This is the video to demonstrate how it works.
+簡單的展示影片看看這整套系統可以怎麼運作：
 
 [![final testing](https://img.youtube.com/vi/s7u8p_ucmuI/0.jpg)](https://youtu.be/s7u8p_ucmuI "final testing")
 
-For more information, please check [the full demo videos](https://github.com/tracmo/open-tls-iot-client/wiki/Demo).
+更多的影片資料，請參考[完整的影片記錄資料](https://github.com/tracmo/open-tls-iot-client/wiki/Demo).
 
 #### 使用說明與技術資料
 
-- [[App User Instructions]]
-- [[How to create the AWS IoT device certificate?]]
-- [[Where is AES key used and how to prevent a middle-man attack?]]
-- [[Adding mobile notifications]]
-- [[Demo]]
+- [[簡易 App 使用說明|App User Instructions]]
+- [[如何生成 AWS IoT 通訊憑證|How to create the AWS IoT device certificate?]]
+- [[AES 密鑰使用方法以及如何避免中間人攻擊|Where is AES key used and how to prevent a middle-man attack?]]
+- [[加上手機的推播通訊|Adding mobile notifications]]
+- [[示範影片|Demo]]
 
 ***
 
