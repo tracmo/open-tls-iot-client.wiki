@@ -8,7 +8,7 @@ When I tried to build a smartphone-based garage door control. I could not find a
 
 This is the app screen.
 
-<img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app/app-main-screen-original.png" width="40%" alt="The app main screen"/>
+<img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app_zh/app-main-screen-original.png" width="40%" alt="The app main screen"/>
 
 The remote control box built with an ESP32-PICO-MINI-02 kit.
 
@@ -24,7 +24,7 @@ For more information about this project, please check [the project page](https:/
 
 ## The Main Screen
 
-<img src="images/app/app-main-screen.png" width="40%" alt="The main screen"/>
+<img src="images/app_zh/app-main-screen.png" width="40%" alt="The main screen"/>
 
 This app supports maximum 4 buttons. Each button can be defined with its own MQTT message and the topic for the message to be sent to. The main screen is the first screen to open when the app is opened. If Face ID/Touch ID is enabled, the main screen will be opened after the Face ID/Touch ID authentication is passed. With the 4 buttons, you can send 4 different MQTT messages to the same broker. To configure the buttons and their message/topic, go to button editing. To setup the broker, go to the system settings.
 
@@ -38,7 +38,7 @@ In the button setting mode, you can choose the button you want to edit.
 
 ## Editing A Button
 
-<img src="images/app/app-button-editing.png" width="40%" alt="The button Editing"/>
+<img src="images/app_zh/app-button-editing.png" width="40%" alt="The button Editing"/>
 
 ### Title
 
@@ -80,7 +80,7 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 System setting is the place to configure the MQTT broker information and some app features. Currently, this app supports single MQTT broker only. If you are interested in making it support multiple brokers, please contact us.
 
-<img src="images/app/app-system-settings-1.png" width="40%" alt="The system settings"/>
+<img src="images/app_zh/app-system-settings-1.png" width="40%" alt="The system settings"/>
 
 ### MQTT Endpoint
 
@@ -146,7 +146,7 @@ nQBFaj02zm/C/39vluXC4bIbtO6TEFGo8lktXRVItwg+L53ezMmZKDsyhTdNelNc
 -----END RSA PRIVATE KEY-----
 ```
 
-<img src="images/app/app-system-settings-2.png" width="40%" alt="certificate and private key"/>
+<img src="images/app_zh/app-system-settings-2.png" width="40%" alt="certificate and private key"/>
 
 You can have different X.509 certificate-key pairs for each client, so you can activate them or deactivate them separately. However, all the certificates require the same policy attachment to have the permissions.
 
@@ -184,7 +184,7 @@ rqXRfboQnoZsG4q5WTP468SQvvG5
 
 ### Timestamp Key
 
-<img src="images/app/app-system-settings-3.png" width="40%" alt="AES key of the timestamp"/>
+<img src="images/app_zh/app-system-settings-3.png" width="40%" alt="AES key of the timestamp"/>
 
 If you are using %T meta word in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
 
@@ -199,13 +199,13 @@ The AES key is the 128-bit long AES-128 key in hex format (32 hexadecimal charac
 
 ### APP Features
 
-<img src="images/app/app-system-settings-feature.png" width="40%" alt="The app features"/>
+<img src="images/app_zh/app-system-settings-feature.png" width="40%" alt="The app features"/>
 
 #### Touch ID/Face ID
 
 You can enable the touch ID or Face ID features. Once it is enabled, you need to pass the Touch ID/Face ID authentication before you can reach the main screen of the app. Please be aware, unlike the other app, there is no backup method to bypass Touch ID/Face ID if it is enabled and you are unable to pass the authentication.
 
-<img src="images/app/app-faceid.png" width="40%" alt="faceid"/>
+<img src="images/app_zh/app-faceid.png" width="40%" alt="faceid"/>
 
 #### Hide Unused Buttons
 
