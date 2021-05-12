@@ -35,6 +35,17 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 
 [Back to Open TLS IoT Wiki (in English)](https://github.com/tracmo/open-tls-iot-client/wiki)
 
+### App
+
+Open TLS MQTT Client in iOS
+<p align="left">
+	<a href="https://apps.apple.com/us/app/tls-iot-x-509-mqtt/id1554992163" target="_blank">
+	<img src="images/appstore-badge-2x.png" width="25%" alt="Open TLS iOS App"/>
+	</a>
+</p> 
+
+目前尚無 Android 版，若您有興趣成為 Contributor，請與我們聯繫。
+
 ### 使用範例與源起
 
 最原本的計畫，只是想要改裝一個可以透過手機來控制的裝置，裝置本身並不困難，然而，找遍了所有的 app，找不到一個夠安全的通訊方法可以控置那個裝置。大部份的通用型的 app，控制的方法不外乎是 Restful 或者是一般的 MQTT，但是那兩種方法都非常的不安全，如果是 Restful，還需要把路由器 NAT Port Forward 開啟，那更是不安全中的不安全。最終，為了達成我心中理想的通訊方法，創造一個簡單易用且使用高等級安全通訊方法的 app，乾脆重啟整個計畫，重新開發一整套系統。既然重新開發，不如把整套系統開源出來供獻給社群，不論是要拿來自用，或者開發另一個商品，甚至只是學習或教學用，都沒有關係。也希望未來有更多的社群朋友可以將這個開源方案發揚光大。
