@@ -40,7 +40,7 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 Open TLS MQTT Client in iOS
 <p align="left">
 	<a href="https://apps.apple.com/us/app/tls-iot-x-509-mqtt/id1554992163" target="_blank">
-	<img src="images/appstore-badge-2x.png" width="25%" alt="Open TLS iOS App"/>
+	<img src="https://github.com/tracmo/open-tls-iot-client/raw/main/images/appstore-badge-2x.png" width="25%" alt="Open TLS iOS App"/>
 	</a>
 </p> 
 
