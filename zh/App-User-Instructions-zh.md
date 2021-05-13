@@ -1,24 +1,24 @@
 # TLS IoT Tool App 使用手冊
 
-This app can use X.509 certificate to communicate with the MQTT broker. Face ID/Touch ID is supported to provide a better on-device security. If you have all the required information for this app to communicate with the MQTT broker, it should be quite straight forward to use.
+這個 app 透過 X.509 憑證金鑰組來跟 MQTT broker 進行通訊，是各類 MQTT 通訊中安全等級最高的方法。App 同時也支援 Face ID/Touch ID 做為手機端的安全控管。如果 MQTT 端的資料都設定完成，app 本身的使用應該是非常的直覺與簡單。
 
-### More information about this app the project
+### 這個計畫到底怎麼開始的
 
-When I tried to build a smartphone-based garage door control. I could not find a good alternative that can meet all I need, especially the security features. Most apps that support makers are Restful-based control. It is easy to use but lack of security. All I want is an end-to-end secured and easy-to-use app, so I decided to initiate a new one.
+最初的源頭，只是想要找一個方法可以讓手機控制車庫大門，這樣就不用多帶一個遙控器。然而因為控制的是大門，對於安全的要求就必需非常高，然而找遍了各種通用型的 app 沒有一個可以符合簡單好用但是超級安全，幾乎所有的 IoT app 都採用 Restful 的控制方法，MQTT 有只有使用 username/password 的版本，遍尋不到後，決定乾脆自己重新啟動一個專案，除了自己能用，也希望可以造福到創客社群。
 
-This is the app screen.
+App 主畫面.
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/app_zh/app-main-screen-original.png" width="40%" alt="The app main screen"/>
 
-The remote control box built with an ESP32-PICO-MINI-02 kit.
+物聯網控制器是用 ESP32-PICO-MINI-02 kit 所搭建出來的。
 
 <img src="https://raw.githubusercontent.com/wiki/tracmo/open-tls-iot-client/images/demos/final_box.png" width="60%" alt="The remote control box"/>
 
-This is the video to demonstrate how it works.
+完成後的使用示範影片。
 
 [![final testing](https://img.youtube.com/vi/s7u8p_ucmuI/0.jpg)](https://youtu.be/s7u8p_ucmuI "final testing")
 
-For more information about this project, please check [the project page](https://github.com/tracmo/open-tls-iot-client).
+更多的資料在本[開源計畫專頁](https://github.com/tracmo/open-tls-iot-client)中。
 
 ***
 
