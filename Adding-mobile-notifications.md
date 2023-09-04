@@ -50,11 +50,17 @@ Modify the code with your IFTTT API key and the event name when you created the 
 
 Build the code with the target platform linux.
 
-```text
-GOOS=linux go build
+```script
+GOARCH=amd64 GOOS=linux go build -tags lambda.norpc -o bootstrap main.go
 ```
 
-Zip the built binary file.
+**Note:** Starting from December 31st, 2023, ```provided.al2``` is required for the AWS Lambda with Golang.
+
+The binary output needs to be named ```bootstrap```. Zip the built binary file.
+
+```script
+zip ifttt_webhook.zip bootstrap
+```
 
 ***
 
@@ -92,7 +98,7 @@ Create a new Lambda function.
 
 <img src="images/webhook/lambda-create-1.png" width="80%" alt="Lambda Function"/>
 
-Let's call the function name 'iftttWebhook'. The runtime language is Go 1.x. Choose the permission from the existing role. Select the role 'IFTTT' we just created previously. Click 'Create function'.
+Let's call the function name 'iftttWebhook'. The runtime is provided.al2. ```Custom runtime on Amazon Linux 2```. Choose the permission from the existing role. Select the role 'IFTTT' we just created previously. Click 'Create function'.
 
 <img src="images/webhook/lambda-create-2.png" width="80%" alt="Lambda Function"/>
 
@@ -100,7 +106,7 @@ We need to edit the runtime settings.
 
 <img src="images/webhook/lambda-create-3.png" width="80%" alt="Lambda Function"/>
 
-Change the Handler to 'ifttt_webhook'. This handler name has to be the same as the executable binary built from the Go program.
+Change the Handler to 'bootstrap'.
 
 <img src="images/webhook/lambda-create-4.png" width="80%" alt="Lambda Function"/>
 
