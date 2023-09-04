@@ -102,7 +102,7 @@ Let's call the function name 'iftttWebhook'. The runtime is provided.al2. ```Cus
 
 <img src="images/webhook/lambda-create-2.png" width="80%" alt="Lambda Function"/>
 
-We need to edit the runtime settings.
+After the function is created, we need to edit the runtime settings.
 
 <img src="images/webhook/lambda-create-3.png" width="80%" alt="Lambda Function"/>
 
