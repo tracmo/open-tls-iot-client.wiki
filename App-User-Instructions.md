@@ -92,12 +92,13 @@ The app supports triggering actions via NFC tags, allowing you to execute MQTT c
 1. Each action button can have up to 3 NFC secrets configured
 2. When you write an NFC tag, the app generates a signed URL containing:
    - Action index (which button to trigger)
-   - Timestamp (when the tag was written)
    - HMAC-SHA256 signature (cryptographic proof the tag was written by this app)
    - Secret key (enables cross-phone sharing)
 3. When you tap an NFC tag, iOS opens the app with the signed URL
-4. The app verifies the signature and executes the MQTT action
-5. A double haptic vibration confirms successful NFC action execution
+4. The app verifies the signature and shows a **3-second confirmation dialog**
+5. You can cancel the action during the countdown by tapping "Cancel"
+6. After the countdown, the MQTT action executes automatically
+7. A double haptic vibration confirms successful execution
 
 ### Security Model
 
@@ -145,12 +146,13 @@ For developers and advanced users, here are the technical specifications:
 
 - **URL Scheme**: `smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
   - `idx`: Action button index (0-3)
-  - `ts`: Unix timestamp when tag was written
+  - `ts`: Unix timestamp when tag was written (used in signature computation, not validated for expiry)
   - `sig`: HMAC-SHA256 signature (lowercase hex)
   - `key`: 32-byte secret (lowercase hex, enables cross-phone import)
 - **Secret Size**: 32 bytes (256 bits), stored as 64-character hex string
 - **Signature Algorithm**: HMAC-SHA256 over payload `idx={index}&ts={timestamp}`
 - **Storage**: NFC secrets are stored in iOS Keychain alongside other app settings
+- **Confirmation**: 3-second countdown dialog with cancel option before action execution
 
 ***
 

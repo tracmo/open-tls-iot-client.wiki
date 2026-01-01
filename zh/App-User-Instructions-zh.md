@@ -92,12 +92,13 @@ You can reset the settings of this button by clicking the trashcan icon.
 1. 每個動作按鈕最多可設定 3 個 NFC 密鑰
 2. 當您寫入 NFC 標籤時，app 會產生一個包含以下內容的簽名 URL：
    - 動作索引（要觸發哪個按鈕）
-   - 時間戳記（標籤寫入時間）
    - HMAC-SHA256 簽名（證明標籤由此 app 寫入的加密證明）
    - 密鑰（可跨手機分享）
 3. 當您觸碰 NFC 標籤時，iOS 會開啟 app 並傳入簽名的 URL
-4. App 驗證簽名後執行 MQTT 動作
-5. 雙重震動回饋確認 NFC 動作執行成功
+4. App 驗證簽名後顯示 **3 秒確認對話框**
+5. 您可以在倒數期間點選「取消」來取消動作
+6. 倒數結束後，MQTT 動作會自動執行
+7. 雙重震動回饋確認執行成功
 
 ### 安全機制
 
@@ -145,12 +146,13 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 - **URL 格式**：`smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
   - `idx`：動作按鈕索引 (0-3)
-  - `ts`：標籤寫入時的 Unix 時間戳記
+  - `ts`：標籤寫入時的 Unix 時間戳記（用於簽名計算，不會驗證是否過期）
   - `sig`：HMAC-SHA256 簽名（小寫十六進位）
   - `key`：32 byte 密鑰（小寫十六進位，用於跨手機匯入）
 - **密鑰大小**：32 bytes (256 bits)，以 64 字元十六進位字串儲存
 - **簽名演算法**：對 `idx={index}&ts={timestamp}` 進行 HMAC-SHA256
 - **儲存位置**：NFC 密鑰與其他 app 設定一起儲存於 iOS Keychain
+- **確認機制**：3 秒倒數對話框，可在執行前取消動作
 
 ***
 
