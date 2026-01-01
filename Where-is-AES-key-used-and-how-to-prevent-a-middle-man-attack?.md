@@ -1,6 +1,6 @@
 # AES Key and the encrypted timestamp
 
-It has been very secured that your MQTT communication is protected by the X.509 certificate-key pair in the TLS layer. Almost, there is one more thing you might forget, the MQTT broker itself. Say, you are using the MQTT communication to control your door lock. The message sent from your phone to the lock is encrypted. If someone else, the middle-man, captured the message, even the middle-man cannot decrypt the message content, this middle-man can reuse the captured message to control your door lock.
+Your MQTT communication is well secured by the X.509 certificate-key pair in the TLS layer. However, there is one more thing you might forget: the MQTT broker itself. Say, you are using the MQTT communication to control your door lock. The message sent from your phone to the lock is encrypted. If someone else, the middle-man, captured the message, even the middle-man cannot decrypt the message content, this middle-man can reuse the captured message to control your door lock.
 
 <img src="images/figures/middleman.png" width="90%" alt="the middle-man"/>
 
@@ -39,12 +39,12 @@ Struct plainText {
 	uint32_t random1;
 	uint32_t GMT_EPOCH;
 	uint32_t random3;
-	uint8_t ramdom4[3];
+	uint8_t random4[3];
 	uint8_t checksum; 
 };
 ```
 
-Random1, random3, random4 are all random numbers to increase the entropy of the message. GMT_EPOCH is the UTC EPOCH time. When convert the values to a string, little-endian is used to encode the message.
+Random1, random3, and random4 are all random numbers to increase the entropy of the message. GMT_EPOCH is the UTC EPOCH time. When converting the values to a string, little-endian is used to encode the message.
 
 <img src="images/figures/timestamp.png" width="100%" alt="timestamp"/>
 

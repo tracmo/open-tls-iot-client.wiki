@@ -1,10 +1,10 @@
 # TLS IoT Tool App User Instructions
 
-This app can use X.509 certificate to communicate with the MQTT broker. Face ID/Touch ID is supported to provide a better on-device security. If you have all the required information for this app to communicate with the MQTT broker, it should be quite straight forward to use.
+This app can use X.509 certificate to communicate with the MQTT broker. Face ID/Touch ID is supported to provide better on-device security. If you have all the required information for this app to communicate with the MQTT broker, it should be quite straightforward to use.
 
-### More information about this app the project
+### More information about this app and the project
 
-When I tried to build a smartphone-based garage door control. I could not find a good alternative that can meet all I need, especially the security features. Most apps that support makers are Restful-based control. It is easy to use but lack of security. All I want is an end-to-end secured and easy-to-use app, so I decided to initiate a new one.
+When I tried to build a smartphone-based garage door controller, I could not find a good alternative that could meet all my needs, especially the security features. Most apps that support makers use RESTful-based control. It is easy to use but lacks security. All I wanted was an end-to-end secured and easy-to-use app, so I decided to create a new one.
 
 This is the app screen.
 
@@ -168,7 +168,7 @@ The MQTT Endpoint is from the setting of your AWS IoT account. (If you are using
 
 <img src="images/aws/endpoint.png" width="90%" alt="The MQTT endpoint"/>
 
-For AWS IoT, it something like
+For AWS IoT, it is something like
 
 ```text
 axxxxxxxxxxxxx-ats.iot.xx-xxxx-x.amazonaws.com
@@ -184,7 +184,7 @@ A client ID can be something like this, but you can invent your own:
 Client-c65b5995-cac7-4f73-846e-ccf40c357729
 ```
 
-(The above is actually an 128-bit UUID.)
+(The above is actually a 128-bit UUID.)
 
 ### Certificate
 
@@ -266,7 +266,7 @@ rqXRfboQnoZsG4q5WTP468SQvvG5
 
 <img src="images/app/app-system-settings-3.png" width="40%" alt="AES key of the timestamp"/>
 
-If you are using %T meta word in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attach. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
+If you are using %T meta word in the message configured in the button settings, this is the AES key to encrypt the timestamp. The encrypted timestamp is for the ESP32 client to verify to avoid the middle-man attack. Please refer to [[Where is AES key used and how to prevent a middle-man attack?]] for more information.
 
 The AES key is the 128-bit long AES-128 key in hex format (32 hexadecimal characters). It looks like this:
 (Definitely don't use mine.)
@@ -283,13 +283,13 @@ The AES key is the 128-bit long AES-128 key in hex format (32 hexadecimal charac
 
 #### Touch ID/Face ID
 
-You can enable the touch ID or Face ID features. Once it is enabled, you need to pass the Touch ID/Face ID authentication before you can reach the main screen of the app. Please be aware, unlike the other app, there is no backup method to bypass Touch ID/Face ID if it is enabled and you are unable to pass the authentication.
+You can enable the touch ID or Face ID features. Once it is enabled, you need to pass the Touch ID/Face ID authentication before you can reach the main screen of the app. Please be aware, unlike other apps, there is no backup method to bypass Touch ID/Face ID if it is enabled and you are unable to pass the authentication.
 
 <img src="images/app/app-faceid.png" width="40%" alt="faceid"/>
 
 #### Hide Unused Buttons
 
-You may not have used all 4 buttons on the main screen. If you enable this feature, the main screen will not show the button(s), which has an empty configuration.
+You may not have used all 4 buttons on the main screen. If you enable this feature, the main screen will not show button(s) that have an empty configuration.
 
 ***
 

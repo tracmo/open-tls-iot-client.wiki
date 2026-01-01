@@ -1,6 +1,6 @@
 # How to add mobile notifications
 
-Since all the messages are going to AWS IoT, you can define the AWS IoT ACT engine rule to get the notifications when there is a new MQTT message triggered.
+Since all the messages are going to AWS IoT, you can define an AWS IoT Rule Engine rule to get notifications when a new MQTT message is triggered.
 
 <img src="images/webhook/notification.png" width="25%" alt="mobile notification"/>
 
@@ -40,7 +40,7 @@ You can also create the IF-Webhook-Then-Dropbox_append_to_a_text_file to generat
 
 ## Webhook Lambda Function
 
-We will need to build the Lambda function to be used in AWS Lambda, a serverless cloud. The source of this project was developed by Golang, so you will need the Golang SDK.
+We will need to build the Lambda function to be used in AWS Lambda, a serverless cloud. The source code for this webhook was developed in Golang, so you will need the Golang SDK.
 
 [The Go Language](https://golang.org/)
 
