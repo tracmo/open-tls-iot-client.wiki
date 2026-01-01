@@ -15,3 +15,8 @@
 ### The final test video
 
 [![final testing](https://img.youtube.com/vi/s7u8p_ucmuI/0.jpg)](https://youtu.be/s7u8p_ucmuI "final testing")
+
+### NFC Action Trigger
+
+[![NFC action trigger](mages/demos/nfc_tags)](https://youtu.be/H2ZZPX6-i-I "NFC action trigger")
+

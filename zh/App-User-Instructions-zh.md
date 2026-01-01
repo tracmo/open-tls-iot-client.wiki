@@ -135,6 +135,8 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 這讓家庭成員可以分享實體 NFC 觸發器，無需重新設定標籤。
 
+<img src="images/app_zh/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+
 ### 回饋
 
 - **雙重震動**：NFC 動作執行成功（與一般按鈕按壓不同）

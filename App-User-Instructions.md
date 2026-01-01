@@ -135,6 +135,8 @@ NFC tags written by one phone can be imported to another phone:
 
 This allows family members to share physical NFC triggers without needing to reconfigure the tags.
 
+<img src="images/app/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+
 ### Feedback
 
 - **Double vibration**: Successful NFC action execution (distinct from normal button presses)
