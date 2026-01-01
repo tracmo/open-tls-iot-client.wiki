@@ -11,6 +11,7 @@ Open TLS IoT Client 開源計畫的是建立一個高度安全的點對點 MQTT 
 * 僅能透過 X.509 憑證金鑰組來驗證與通信加密 (不支援傳統非加密 MQTT)
 * 可對 MQTT Broker 進行 Root CA 驗證
 * 支援 Face ID / Touch ID
+* 支援 NFC 標籤觸發（需使用 NTAG215 或更大容量標籤）
 * 可防止中間人攻擊
 * IoT 裝置無需透過 NAT Port Forward 來控制
 
@@ -67,6 +68,7 @@ Open TLS MQTT Client in iOS
 #### 使用說明與技術資料
 
 - [[簡易 App 使用說明|App User Instructions zh]]
+- [[NFC 標籤觸發|App User Instructions zh#nfc-標籤觸發-nfc-tag-triggers]] - 使用 NFC 標籤觸發動作（需 NTAG215 或更大容量）
 - [[如何生成 AWS IoT 通訊憑證|How to create the AWS IoT device certificate?]]
 - [[AES 密鑰使用方法以及如何避免中間人攻擊|Where is AES key used and how to prevent a middle-man attack?]]
 - [[加上手機的推播通訊|Adding mobile notifications]]

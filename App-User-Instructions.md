@@ -76,6 +76,84 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 ***
 
+## NFC Tag Triggers
+
+The app supports triggering actions via NFC tags, allowing you to execute MQTT commands by simply tapping your phone on an NFC tag. This bypasses biometric authentication (Face ID/Touch ID) since the NFC tag itself serves as a physical authentication factor.
+
+### Requirements
+
+- **iOS Version**: iOS 14.0 or later on an iPhone with NFC capability (iPhone 7 or newer)
+- **NFC Tags**: You must use tags with sufficient storage capacity. The minimum requirement is **NTAG215** (504 bytes) or larger (such as NTAG216 with 888 bytes). Smaller tags like NTAG213 (144 bytes) do not have enough capacity for the signed URLs.
+
+> **Note:** NFC configuration options are automatically hidden on devices without NFC support.
+
+### How NFC Triggers Work
+
+1. Each action button can have up to 3 NFC secrets configured
+2. When you write an NFC tag, the app generates a signed URL containing:
+   - Action index (which button to trigger)
+   - Timestamp (when the tag was written)
+   - HMAC-SHA256 signature (cryptographic proof the tag was written by this app)
+   - Secret key (enables cross-phone sharing)
+3. When you tap an NFC tag, iOS opens the app with the signed URL
+4. The app verifies the signature and executes the MQTT action
+5. A double haptic vibration confirms successful NFC action execution
+
+### Security Model
+
+- **HMAC-SHA256 Signature**: Each tag is cryptographically signed using a unique 32-byte secret. Only tags written by your app will work.
+- **Per-Button Secrets**: Each button can have up to 3 different secrets, allowing multiple NFC tags for the same action.
+- **No Expiry**: Tags work permanently. The signature (not timestamp) provides security.
+- **Revocation**: Removing a secret from the app invalidates all NFC tags written with that secret.
+
+### Configuring NFC Tags
+
+In the button editing screen, you'll find an "NFC Tag Trigger" section:
+
+1. **Write New Tag**: Creates a new NFC secret and writes it to a tag
+   - Optionally enter a label (e.g., "Kitchen", "Bedroom") to identify the tag
+   - Hold an NTAG215 or larger tag near your phone
+   - The tag will be configured with a signed URL
+
+2. **Scan Existing Tag**: Imports an NFC secret from a tag written by another phone
+   - Useful for sharing NFC access between family members
+   - The same physical tag will work on both phones after import
+
+3. **Manage Secrets**: View and remove configured NFC secrets
+   - Each secret shows its label and creation date
+   - Removing a secret invalidates all tags using that secret
+
+### Cross-Phone Sharing
+
+NFC tags written by one phone can be imported to another phone:
+
+1. Phone A writes an NFC tag using "Write New Tag"
+2. Phone B opens the same action's edit screen and taps "Scan Existing Tag"
+3. Phone B scans the NFC tag written by Phone A
+4. Phone B imports the secret and can now use the same NFC tag
+
+This allows family members to share physical NFC triggers without needing to reconfigure the tags.
+
+### Feedback
+
+- **Double vibration**: Successful NFC action execution (distinct from normal button presses)
+- **Single error vibration**: Action failed (e.g., MQTT connection issue)
+
+### Technical Details
+
+For developers and advanced users, here are the technical specifications:
+
+- **URL Scheme**: `smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
+  - `idx`: Action button index (0-3)
+  - `ts`: Unix timestamp when tag was written
+  - `sig`: HMAC-SHA256 signature (lowercase hex)
+  - `key`: 32-byte secret (lowercase hex, enables cross-phone import)
+- **Secret Size**: 32 bytes (256 bits), stored as 64-character hex string
+- **Signature Algorithm**: HMAC-SHA256 over payload `idx={index}&ts={timestamp}`
+- **Storage**: NFC secrets are stored in iOS Keychain alongside other app settings
+
+***
+
 ## System Settings
 
 System setting is the place to configure the MQTT broker information and some app features. Currently, this app supports single MQTT broker only. If you are interested in making it support multiple brokers, please contact us.

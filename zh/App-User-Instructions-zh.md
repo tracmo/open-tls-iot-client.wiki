@@ -76,6 +76,84 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 ***
 
+## NFC 標籤觸發 (NFC Tag Triggers)
+
+此 app 支援透過 NFC 標籤觸發動作，只需將手機靠近 NFC 標籤即可執行 MQTT 命令。由於 NFC 標籤本身作為實體驗證因素，此功能可繞過生物識別驗證 (Face ID/Touch ID)。
+
+### 系統需求
+
+- **iOS 版本**：iOS 14.0 或更高版本，需具備 NFC 功能的 iPhone（iPhone 7 或更新機型）
+- **NFC 標籤**：必須使用具有足夠儲存容量的標籤。最低需求為 **NTAG215** (504 bytes) 或更大容量（如 NTAG216 具有 888 bytes）。較小的標籤如 NTAG213 (144 bytes) 無法儲存簽名的 URL。
+
+> **注意：** 在不支援 NFC 的裝置上，NFC 設定選項會自動隱藏。
+
+### NFC 觸發運作方式
+
+1. 每個動作按鈕最多可設定 3 個 NFC 密鑰
+2. 當您寫入 NFC 標籤時，app 會產生一個包含以下內容的簽名 URL：
+   - 動作索引（要觸發哪個按鈕）
+   - 時間戳記（標籤寫入時間）
+   - HMAC-SHA256 簽名（證明標籤由此 app 寫入的加密證明）
+   - 密鑰（可跨手機分享）
+3. 當您觸碰 NFC 標籤時，iOS 會開啟 app 並傳入簽名的 URL
+4. App 驗證簽名後執行 MQTT 動作
+5. 雙重震動回饋確認 NFC 動作執行成功
+
+### 安全機制
+
+- **HMAC-SHA256 簽名**：每個標籤都使用唯一的 32 byte 密鑰進行加密簽名。只有您的 app 寫入的標籤才會生效。
+- **按鈕專屬密鑰**：每個按鈕最多可有 3 個不同的密鑰，允許同一動作使用多個 NFC 標籤。
+- **無到期時間**：標籤永久有效。簽名（而非時間戳記）提供安全保障。
+- **撤銷機制**：從 app 移除密鑰會使所有使用該密鑰寫入的 NFC 標籤失效。
+
+### 設定 NFC 標籤
+
+在按鈕編輯畫面中，您會看到「NFC Tag Trigger」區塊：
+
+1. **Write New Tag（寫入新標籤）**：建立新的 NFC 密鑰並寫入標籤
+   - 可選擇輸入標籤（如「廚房」、「臥室」）以識別標籤
+   - 將 NTAG215 或更大容量的標籤靠近手機
+   - 標籤將會設定簽名的 URL
+
+2. **Scan Existing Tag（掃描現有標籤）**：從其他手機寫入的標籤匯入 NFC 密鑰
+   - 適合家庭成員間分享 NFC 存取權限
+   - 匯入後，同一個實體標籤可在兩支手機上使用
+
+3. **Manage Secrets（管理密鑰）**：檢視和移除已設定的 NFC 密鑰
+   - 每個密鑰顯示其標籤和建立日期
+   - 移除密鑰會使所有使用該密鑰的標籤失效
+
+### 跨手機分享
+
+一支手機寫入的 NFC 標籤可以匯入到另一支手機：
+
+1. 手機 A 使用「Write New Tag」寫入 NFC 標籤
+2. 手機 B 開啟相同動作的編輯畫面並點選「Scan Existing Tag」
+3. 手機 B 掃描手機 A 寫入的 NFC 標籤
+4. 手機 B 匯入密鑰後即可使用同一個 NFC 標籤
+
+這讓家庭成員可以分享實體 NFC 觸發器，無需重新設定標籤。
+
+### 回饋
+
+- **雙重震動**：NFC 動作執行成功（與一般按鈕按壓不同）
+- **單次錯誤震動**：動作失敗（如 MQTT 連線問題）
+
+### 技術細節
+
+供開發者和進階使用者參考的技術規格：
+
+- **URL 格式**：`smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
+  - `idx`：動作按鈕索引 (0-3)
+  - `ts`：標籤寫入時的 Unix 時間戳記
+  - `sig`：HMAC-SHA256 簽名（小寫十六進位）
+  - `key`：32 byte 密鑰（小寫十六進位，用於跨手機匯入）
+- **密鑰大小**：32 bytes (256 bits)，以 64 字元十六進位字串儲存
+- **簽名演算法**：對 `idx={index}&ts={timestamp}` 進行 HMAC-SHA256
+- **儲存位置**：NFC 密鑰與其他 app 設定一起儲存於 iOS Keychain
+
+***
+
 ## System Settings
 
 System setting is the place to configure the MQTT broker information and some app features. Currently, this app supports single MQTT broker only. If you are interested in making it support multiple brokers, please contact us.

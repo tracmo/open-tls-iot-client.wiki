@@ -3,6 +3,7 @@ Welcome to the open-tls-iot-client wiki!
 #### Quick Guides
 
 - [[App User Instructions]]
+- [[App User Instructions#nfc-tag-triggers|NFC Tag Triggers]] - Trigger actions by tapping NFC tags (requires NTAG215 or larger)
 - [[How to create the AWS IoT device certificate?]]
 - [[Where is AES key used and how to prevent a middle-man attack?]]
 - [[Adding mobile notifications]]
