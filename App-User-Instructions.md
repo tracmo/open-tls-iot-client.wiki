@@ -80,6 +80,8 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 The app supports triggering actions via NFC tags, allowing you to execute MQTT commands by simply tapping your phone on an NFC tag. This bypasses biometric authentication (Face ID/Touch ID) since the NFC tag itself serves as a physical authentication factor.
 
+<img src="images/app/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+
 ### Requirements
 
 - **iOS Version**: iOS 14.0 or later on an iPhone with NFC capability (iPhone 7 or newer)
@@ -135,7 +137,7 @@ NFC tags written by one phone can be imported to another phone:
 
 This allows family members to share physical NFC triggers without needing to reconfigure the tags.
 
-<img src="images/app/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+<img src="images/demos/nfc_tags.jpg" width="40%" alt="The NFC tags on car"/>
 
 ### Feedback
 

@@ -80,6 +80,8 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 此 app 支援透過 NFC 標籤觸發動作，只需將手機靠近 NFC 標籤即可執行 MQTT 命令。由於 NFC 標籤本身作為實體驗證因素，此功能可繞過生物識別驗證 (Face ID/Touch ID)。
 
+<img src="images/app_zh/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+
 ### 系統需求
 
 - **iOS 版本**：iOS 14.0 或更高版本，需具備 NFC 功能的 iPhone（iPhone 7 或更新機型）
@@ -135,7 +137,7 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 這讓家庭成員可以分享實體 NFC 觸發器，無需重新設定標籤。
 
-<img src="images/app_zh/nfc_trigger.png" width="40%" alt="The NFC trigger configuration"/>
+<img src="images/demos/nfc_tags.jpg" width="40%" alt="The NFC tags on car"/>
 
 ### 回饋
 
