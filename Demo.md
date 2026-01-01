@@ -18,5 +18,5 @@
 
 ### NFC Action Trigger
 
-[![NFC action trigger](mages/demos/nfc_tags)](https://youtu.be/H2ZZPX6-i-I "NFC action trigger")
+[![NFC action trigger](images/demos/nfc_tags.jpg)](https://youtu.be/H2ZZPX6-i-I "NFC action trigger")
 
