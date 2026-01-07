@@ -94,8 +94,9 @@ You can reset the settings of this button by clicking the trashcan icon.
 1. 每個動作按鈕最多可設定 3 個 NFC 密鑰
 2. 當您寫入 NFC 標籤時，app 會產生一個包含以下內容的簽名 URL：
    - 動作索引（要觸發哪個按鈕）
+   - 時間戳記（標籤寫入時間）
    - HMAC-SHA256 簽名（證明標籤由此 app 寫入的加密證明）
-   - 密鑰（可跨手機分享）
+   - 注意：密鑰不會寫入標籤（安全地儲存在手機的 Keychain 中）
 3. 當您觸碰 NFC 標籤時，iOS 會開啟 app 並傳入簽名的 URL
 4. App 驗證簽名後顯示 **3 秒確認對話框**
 5. 您可以在倒數期間點選「取消」來取消動作
@@ -118,9 +119,10 @@ You can reset the settings of this button by clicking the trashcan icon.
    - 將 NTAG215 或更大容量的標籤靠近手機
    - 標籤將會設定簽名的 URL
 
-2. **Scan Existing Tag（掃描現有標籤）**：從其他手機寫入的標籤匯入 NFC 密鑰
-   - 適合家庭成員間分享 NFC 存取權限
-   - 匯入後，同一個實體標籤可在兩支手機上使用
+2. **Import via QR Code（透過 QR Code 匯入）**：使用 QR Code 掃描從其他手機匯入 NFC 密鑰
+   - 適合在信任的裝置間分享 NFC 存取權限
+   - 兩支手機都可以使用相同的密鑰寫入各自的 NFC 標籤
+   - 需要相機權限以掃描 QR Code
 
 3. **Manage Secrets（管理密鑰）**：檢視和移除已設定的 NFC 密鑰
    - 每個密鑰顯示其標籤和建立日期
@@ -128,14 +130,27 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 ### 跨手機分享
 
-一支手機寫入的 NFC 標籤可以匯入到另一支手機：
+NFC 密鑰可以透過 QR Code 在信任的裝置間分享：
 
-1. 手機 A 使用「Write New Tag」寫入 NFC 標籤
-2. 手機 B 開啟相同動作的編輯畫面並點選「Scan Existing Tag」
-3. 手機 B 掃描手機 A 寫入的 NFC 標籤
-4. 手機 B 匯入密鑰後即可使用同一個 NFC 標籤
+**分享密鑰：**
+1. 手機 A 開啟動作的編輯畫面
+2. 點選任何已設定 NFC 密鑰旁的 QR Code 圖示
+3. 全螢幕顯示 QR Code 及安全警告
+4. 手機 B 掃描此 QR Code
 
-這讓家庭成員可以分享實體 NFC 觸發器，無需重新設定標籤。
+**匯入密鑰：**
+1. 手機 B 開啟相同動作的編輯畫面
+2. 點選「Import via QR Code」按鈕
+3. 掃描手機 A 顯示的 QR Code
+4. 輸入匯入密鑰的標籤
+5. 兩支手機現在都可以使用共享的密鑰寫入各自的 NFC 標籤
+
+**安全注意事項：**
+- QR Code 包含密鑰 - 僅與您自己的信任裝置分享
+- 顯示 QR Code 時會出現警告訊息
+- 每支手機應該寫入自己的 NFC 標籤（標籤是裝置專屬的）
+- 一支手機的實體 NFC 標籤無法在另一支手機上使用（標籤僅包含簽名，不含密鑰）
+- 在一支手機上撤銷密鑰不會影響已匯入該密鑰的其他手機
 
 <img src="images/demos/nfc_tags.jpg" width="40%" alt="The NFC tags on car"/>
 
@@ -148,11 +163,16 @@ You can reset the settings of this button by clicking the trashcan icon.
 
 供開發者和進階使用者參考的技術規格：
 
-- **URL 格式**：`smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
+- **NFC URL 格式**：`smp://action?idx={index}&ts={timestamp}&sig={hmac}`
   - `idx`：動作按鈕索引 (0-3)
   - `ts`：標籤寫入時的 Unix 時間戳記（用於簽名計算，不會驗證是否過期）
   - `sig`：HMAC-SHA256 簽名（小寫十六進位）
-  - `key`：32 byte 密鑰（小寫十六進位，用於跨手機匯入）
+  - 注意：基於安全考量，密鑰不會儲存在 NFC 標籤中
+- **QR Code URL 格式**：`smpshare://secret?idx={index}&key={secret}&label={label}`
+  - 用於透過 QR Code 在信任裝置間分享密鑰
+  - `idx`：動作按鈕索引 (0-3)
+  - `key`：32 byte 密鑰（小寫十六進位）
+  - `label`：可讀的密鑰標籤
 - **密鑰大小**：32 bytes (256 bits)，以 64 字元十六進位字串儲存
 - **簽名演算法**：對 `idx={index}&ts={timestamp}` 進行 HMAC-SHA256
 - **儲存位置**：NFC 密鑰與其他 app 設定一起儲存於 iOS Keychain

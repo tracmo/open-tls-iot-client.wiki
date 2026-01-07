@@ -94,8 +94,9 @@ The app supports triggering actions via NFC tags, allowing you to execute MQTT c
 1. Each action button can have up to 3 NFC secrets configured
 2. When you write an NFC tag, the app generates a signed URL containing:
    - Action index (which button to trigger)
+   - Timestamp (when the tag was written)
    - HMAC-SHA256 signature (cryptographic proof the tag was written by this app)
-   - Secret key (enables cross-phone sharing)
+   - Note: The secret key is NOT written to the tag (stored securely in your phone's Keychain)
 3. When you tap an NFC tag, iOS opens the app with the signed URL
 4. The app verifies the signature and shows a **3-second confirmation dialog**
 5. You can cancel the action during the countdown by tapping "Cancel"
@@ -118,9 +119,10 @@ In the button editing screen, you'll find an "NFC Tag Trigger" section:
    - Hold an NTAG215 or larger tag near your phone
    - The tag will be configured with a signed URL
 
-2. **Scan Existing Tag**: Imports an NFC secret from a tag written by another phone
-   - Useful for sharing NFC access between family members
-   - The same physical tag will work on both phones after import
+2. **Import via QR Code**: Imports an NFC secret from another phone using QR code scanning
+   - Useful for sharing NFC access between trusted devices
+   - Both phones can use their own NFC tags with the same secret
+   - Requires camera permission for QR code scanning
 
 3. **Manage Secrets**: View and remove configured NFC secrets
    - Each secret shows its label and creation date
@@ -128,14 +130,27 @@ In the button editing screen, you'll find an "NFC Tag Trigger" section:
 
 ### Cross-Phone Sharing
 
-NFC tags written by one phone can be imported to another phone:
+NFC secrets can be shared between trusted devices using QR codes:
 
-1. Phone A writes an NFC tag using "Write New Tag"
-2. Phone B opens the same action's edit screen and taps "Scan Existing Tag"
-3. Phone B scans the NFC tag written by Phone A
-4. Phone B imports the secret and can now use the same NFC tag
+**To share a secret:**
+1. Phone A opens the action's edit screen
+2. Tap the QR code icon next to any configured NFC secret
+3. A fullscreen QR code is displayed with a security warning
+4. Phone B scans this QR code
 
-This allows family members to share physical NFC triggers without needing to reconfigure the tags.
+**To import a secret:**
+1. Phone B opens the same action's edit screen
+2. Tap "Import via QR Code" button
+3. Scan the QR code displayed on Phone A
+4. Enter a label for the imported secret
+5. Both phones can now write their own NFC tags with the shared secret
+
+**Security Notes:**
+- QR codes contain the secret key - only share with your own trusted devices
+- A warning is displayed when showing QR codes
+- Each phone should write its own NFC tags (tags are device-specific)
+- Physical NFC tags from one phone will NOT work on another phone (tags only contain signatures, not secrets)
+- Revoking a secret on one phone doesn't affect other phones that imported it
 
 <img src="images/demos/nfc_tags.jpg" width="40%" alt="The NFC tags on car"/>
 
@@ -148,11 +163,16 @@ This allows family members to share physical NFC triggers without needing to rec
 
 For developers and advanced users, here are the technical specifications:
 
-- **URL Scheme**: `smp://action?idx={index}&ts={timestamp}&sig={hmac}&key={secret}`
+- **NFC URL Scheme**: `smp://action?idx={index}&ts={timestamp}&sig={hmac}`
   - `idx`: Action button index (0-3)
   - `ts`: Unix timestamp when tag was written (used in signature computation, not validated for expiry)
   - `sig`: HMAC-SHA256 signature (lowercase hex)
-  - `key`: 32-byte secret (lowercase hex, enables cross-phone import)
+  - Note: Secrets are NOT stored in NFC tags for security reasons
+- **QR Code URL Scheme**: `smpshare://secret?idx={index}&key={secret}&label={label}`
+  - Used for sharing secrets between trusted devices via QR codes
+  - `idx`: Action button index (0-3)
+  - `key`: 32-byte secret (lowercase hex)
+  - `label`: Human-readable label for the secret
 - **Secret Size**: 32 bytes (256 bits), stored as 64-character hex string
 - **Signature Algorithm**: HMAC-SHA256 over payload `idx={index}&ts={timestamp}`
 - **Storage**: NFC secrets are stored in iOS Keychain alongside other app settings
